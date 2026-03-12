@@ -1,0 +1,57 @@
+<div class="page">
+
+<div class="atm-card">
+
+<h1>ATM Dashboard</h1>
+
+<h2>Current Balance: ₹{{balance}}</h2>
+
+<div class="switch-container">
+
+<span class="debit-label">Debit</span>
+
+<label class="switch">
+<input type="checkbox"
+(change)="mode = $event.target.checked ? 'credit' : 'debit'">
+
+<span class="slider"></span>
+
+</label>
+
+<span class="credit-label">Credit</span>
+
+</div>
+
+<input type="number" [(ngModel)]="amount" placeholder="Enter Amount">
+
+<button (click)="submitTransaction()">Submit</button>
+
+<h3>Recent Transactions</h3>
+
+<table>
+
+<tr>
+<th>Type</th>
+<th>Amount</th>
+<th>Date</th>
+</tr>
+
+<tr *ngFor="let t of transactions">
+
+<td [style.color]="t.type === 'Credit' ? 'green' : 'red'">
+{{t.type}}
+</td>
+
+<td>₹{{t.amount}}</td>
+
+<td>{{t.date}}</td>
+
+</tr>
+
+</table>
+
+<p class="welcome">Welcome User 👋</p>
+
+</div>
+
+</div>
